@@ -1,0 +1,480 @@
+[
+    {
+        "id": "ATE100",
+        "name": "Intégrité intellectuelle",
+        "credits": 0,
+        "prerequisites": [],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "ATE150",
+        "name": "Règles de base en santé et sécurité",
+        "credits": 0,
+        "prerequisites": [],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "CHM131",
+        "name": "Chimie et matériaux",
+        "credits": 4,
+        "prerequisites": [],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "COM410",
+        "name": "Rédaction technique et communication en génie logiciel",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "obligatoire_general",
+        "notes": "Cours associé à LOG410 — doit être suivi en même temps"
+    },
+    {
+        "id": "ETH310",
+        "name": "Encadrement de la profession et éthique professionnelle",
+        "credits": 1,
+        "prerequisites": [],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "GIA400",
+        "name": "Analyse de rentabilité de projets",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "ING150",
+        "name": "Statique et dynamique",
+        "credits": 4,
+        "prerequisites": [],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "MAT145",
+        "name": "Calcul différentiel et intégral",
+        "credits": 4,
+        "prerequisites": [],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "MAT210",
+        "name": "Logique et mathématiques discrètes",
+        "credits": 4,
+        "prerequisites": ["MAT145"],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "MAT265",
+        "name": "Équations différentielles",
+        "credits": 4,
+        "prerequisites": ["MAT145"],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "MAT350",
+        "name": "Probabilités et statistiques",
+        "credits": 4,
+        "prerequisites": ["MAT145"],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "MAT472",
+        "name": "Algèbre linéaire et géométrie de l'espace",
+        "credits": 4,
+        "prerequisites": ["MAT145"],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "PHY332",
+        "name": "Électricité et magnétisme",
+        "credits": 4,
+        "prerequisites": [],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "PHY335",
+        "name": "Physique des ondes",
+        "credits": 4,
+        "prerequisites": [],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "PRE013",
+        "name": "Développement professionnel et santé et sécurité du travail en secteur informatique",
+        "credits": 1,
+        "prerequisites": [],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "TIN503",
+        "name": "Environnement, technologie et société",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "obligatoire_general"
+    },
+    {
+        "id": "GTI350",
+        "name": "Conception et évaluation des interfaces utilisateurs",
+        "credits": 4,
+        "prerequisites": ["LOG210"],
+        "category": "obligatoire_programme"
+    },
+    {
+        "id": "GTI510",
+        "name": "Gestion de projets et assurance de la qualité",
+        "credits": 3,
+        "prerequisites": ["LOG210"],
+        "category": "obligatoire_programme"
+    },
+    {
+        "id": "GTI611",
+        "name": "Réseaux de communication IP",
+        "credits": 4,
+        "prerequisites": ["LOG121"],
+        "category": "obligatoire_programme"
+    },
+    {
+        "id": "LOG100",
+        "name": "Programmation et réseautique en génie logiciel",
+        "credits": 4,
+        "prerequisites": [],
+        "category": "obligatoire_programme"
+    },
+    {
+        "id": "LOG121",
+        "name": "Conception orientée objet",
+        "credits": 4,
+        "prerequisites": ["LOG100"],
+        "category": "obligatoire_programme"
+    },
+    {
+        "id": "LOG210",
+        "name": "Analyse et conception de logiciels",
+        "credits": 4,
+        "prerequisites": ["LOG121"],
+        "category": "obligatoire_programme"
+    },
+    {
+        "id": "LOG240",
+        "name": "Tests et maintenance",
+        "credits": 3,
+        "prerequisites": ["LOG100"],
+        "category": "obligatoire_programme"
+    },
+    {
+        "id": "LOG320",
+        "name": "Structures de données et algorithmes",
+        "credits": 4,
+        "prerequisites": ["LOG121"],
+        "category": "obligatoire_programme"
+    },
+    {
+        "id": "LOG410",
+        "name": "Analyse de besoins et spécifications",
+        "credits": 3,
+        "prerequisites": ["LOG240"],
+        "category": "obligatoire_programme",
+        "notes": "Cours associé à COM410 — doit être suivi en même temps"
+    },
+    {
+        "id": "LOG430",
+        "name": "Architecture logicielle",
+        "credits": 4,
+        "prerequisites": ["LOG210"],
+        "category": "obligatoire_programme"
+    },
+    {
+        "id": "LOG660",
+        "name": "Bases de données de haute performance",
+        "credits": 4,
+        "prerequisites": ["LOG320"],
+        "category": "obligatoire_programme"
+    },
+    {
+        "id": "LOG795",
+        "name": "Projet de fin d'études en génie logiciel",
+        "credits": 4,
+        "prerequisites": ["LOG430"],
+        "category": "obligatoire_programme"
+    },
+    {
+        "id": "ENT201",
+        "name": "Gestion financière d'entreprise",
+        "credits": 3,
+        "prerequisites": ["GIA400"],
+        "category": "complementaire"
+    },
+    {
+        "id": "ENT202",
+        "name": "Introduction à l'entrepreneurship",
+        "credits": 3,
+        "prerequisites": ["GIA400"],
+        "category": "complementaire"
+    },
+    {
+        "id": "ENT601",
+        "name": "Marketing et ventes",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "complementaire"
+    },
+    {
+        "id": "ETH610",
+        "name": "Enjeux éthiques de l'intelligence artificielle",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "complementaire"
+    },
+    {
+        "id": "GIA602",
+        "name": "Ergonomie et sécurité en milieu industriel",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "complementaire"
+    },
+    {
+        "id": "GPE450",
+        "name": "Gestion du personnel et relations industrielles",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "complementaire"
+    },
+    {
+        "id": "GPO602",
+        "name": "Évaluation et contrôle de l'environnement industriel",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "complementaire"
+    },
+    {
+        "id": "ING500",
+        "name": "Outils de développement durable pour l'ingénieur",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "complementaire"
+    },
+    {
+        "id": "LRC600",
+        "name": "Leadership et responsabilité collective",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "complementaire"
+    },
+    {
+        "id": "ELE543",
+        "name": "Principes des systèmes embarqués",
+        "credits": 4,
+        "prerequisites": [],
+        "category": "optionnel"
+    },
+    {
+        "id": "ELE641",
+        "name": "Systèmes embarqués et normes en aérospatiale",
+        "credits": 3,
+        "prerequisites": ["ELE543"],
+        "category": "optionnel"
+    },
+    {
+        "id": "ELE674",
+        "name": "Systèmes embarqués avancés",
+        "credits": 3,
+        "prerequisites": ["ELE543"],
+        "category": "optionnel"
+    },
+    {
+        "id": "GTI320",
+        "name": "Programmation mathématique : patrons et algorithmes efficaces",
+        "credits": 3,
+        "prerequisites": ["LOG320"],
+        "category": "optionnel"
+    },
+    {
+        "id": "GTI525",
+        "name": "Technologies de développement Internet",
+        "credits": 3,
+        "prerequisites": ["LOG210"],
+        "category": "optionnel"
+    },
+    {
+        "id": "GTI619",
+        "name": "Sécurité des systèmes",
+        "credits": 3,
+        "prerequisites": ["LOG121"],
+        "category": "optionnel"
+    },
+    {
+        "id": "GTI650",
+        "name": "Introduction à l'information quantique",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "optionnel"
+    },
+    {
+        "id": "GTI700",
+        "name": "Principes et fondements de l'Internet des objets (IdO)",
+        "credits": 3,
+        "prerequisites": ["LOG210"],
+        "category": "optionnel"
+    },
+    {
+        "id": "GTI719",
+        "name": "Sécurité des réseaux d'entreprise",
+        "credits": 3,
+        "prerequisites": ["GTI619"],
+        "category": "optionnel"
+    },
+    {
+        "id": "GTI720",
+        "name": "Protection des renseignements personnels",
+        "credits": 3,
+        "prerequisites": ["LOG121"],
+        "category": "optionnel"
+    },
+    {
+        "id": "GTI723",
+        "name": "Test d'intrusion",
+        "credits": 3,
+        "prerequisites": ["GTI619"],
+        "category": "optionnel"
+    },
+    {
+        "id": "GTI745",
+        "name": "Interfaces utilisateurs avancées",
+        "credits": 3,
+        "prerequisites": ["GTI350"],
+        "category": "optionnel"
+    },
+    {
+        "id": "GTI750",
+        "name": "Programmation et algorithmes quantiques",
+        "credits": 3,
+        "prerequisites": ["GTI650"],
+        "category": "optionnel"
+    },
+    {
+        "id": "GTI755",
+        "name": "Apprentissage machine quantique",
+        "credits": 3,
+        "prerequisites": ["GTI650"],
+        "category": "optionnel"
+    },
+    {
+        "id": "GTI771",
+        "name": "Apprentissage machine avancé",
+        "credits": 3,
+        "prerequisites": ["LOG635"],
+        "category": "optionnel"
+    },
+    {
+        "id": "GTI780",
+        "name": "Sujets émergents en technologie de l'information",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG450",
+        "name": "Conception d'applications mobiles",
+        "credits": 3,
+        "prerequisites": ["LOG210"],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG460",
+        "name": "Sécurité des logiciels",
+        "credits": 3,
+        "prerequisites": ["LOG121"],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG530",
+        "name": "Réingénierie du logiciel",
+        "credits": 3,
+        "prerequisites": ["LOG210"],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG550",
+        "name": "Conception de systèmes informatiques en temps réel",
+        "credits": 3,
+        "prerequisites": ["LOG210"],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG635",
+        "name": "Systèmes intelligents et algorithmes",
+        "credits": 3,
+        "prerequisites": ["LOG320"],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG645",
+        "name": "Architectures de calculs parallèles",
+        "credits": 3,
+        "prerequisites": ["LOG320"],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG675",
+        "name": "Programmation compétitive",
+        "credits": 3,
+        "prerequisites": ["LOG320"],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG680",
+        "name": "Introduction à l'approche DevOps",
+        "credits": 3,
+        "prerequisites": ["LOG210"],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG710",
+        "name": "Principes des systèmes d'exploitation et programmation système",
+        "credits": 3,
+        "prerequisites": ["LOG210"],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG721",
+        "name": "Intergiciels pour applications distribués",
+        "credits": 3,
+        "prerequisites": ["LOG430"],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG725",
+        "name": "Ingénierie et conception de jeux vidéo",
+        "credits": 3,
+        "prerequisites": ["LOG210"],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG736",
+        "name": "Fondements des systèmes distribués",
+        "credits": 3,
+        "prerequisites": ["LOG430"],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG750",
+        "name": "Infographie",
+        "credits": 3,
+        "prerequisites": ["LOG320"],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG780",
+        "name": "Sujets émergents en génie logiciel",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "optionnel"
+    },
+    {
+        "id": "LOG791",
+        "name": "Projets spéciaux",
+        "credits": 3,
+        "prerequisites": [],
+        "category": "optionnel"
+    }
+]

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi — Génie Logiciel ETS</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:           #0c1117;
+            --surface:      #111927;
+            --card:         #141d2b;
+            --card-hover:   #1a2438;
+            --border:       #1e2d40;
+            --border-hover: #2d3f56;
+            --text:         #dde6f0;
+            --muted:        #5a7090;
+            --subtle:       #2d3f56;
+
+            --c-gen:  #3b82f6;
+            --c-prog: #8b5cf6;
+            --c-comp: #f59e0b;
+            --c-opt:  #ec4899;
+            --c-done: #22c55e;
+            --c-curr: #eab308;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 28px 16px 80px;
+        }
+
+        .container { max-width: 960px; margin: 0 auto; }
+
+        /* ── Category color system ── */
+        [data-cat="obligatoire_general"]  { --cat: var(--c-gen);  --cat-a: rgba(59,130,246,0.10); }
+        [data-cat="obligatoire_programme"]{ --cat: var(--c-prog); --cat-a: rgba(139,92,246,0.10); }
+        [data-cat="complementaire"]       { --cat: var(--c-comp); --cat-a: rgba(245,158,11,0.10); }
+        [data-cat="optionnel"]            { --cat: var(--c-opt);  --cat-a: rgba(236,72,153,0.10); }
+
+        /* ── Header ── */
+        header {
+            margin-bottom: 24px;
+            padding: 22px 24px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.06) 0%, rgba(139,92,246,0.06) 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        header h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #93c5fd 0%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+
+        header p { font-size: 0.82rem; color: var(--muted); }
+
+        /* ── Main stats row ── */
+        .main-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 14px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.1rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.69rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .stat-card.s-done    .stat-value { color: var(--c-done); }
+        .stat-card.s-curr    .stat-value { color: var(--c-curr); }
+        .stat-card.s-restant .stat-value { color: #94a3b8; }
+
+        /* ── Global progress bar ── */
+        .progress-wrap {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .progress-labels .label-left { font-size: 0.80rem; color: var(--muted); }
+        .progress-labels .label-left strong { color: var(--text); }
+
+        .progress-labels .pct {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--c-done);
+        }
+
+        .prog-track {
+            height: 12px;
+            background: var(--border);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .prog-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #15803d, #22c55e, #86efac);
+            border-radius: 99px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        /* ── Category cards ── */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .cat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--cat);
+            border-radius: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, transform 0.1s;
+            user-select: none;
+        }
+
+        .cat-card:hover { background: var(--card-hover); transform: translateY(-1px); }
+
+        .cat-card.actif {
+            background: var(--cat-a);
+            border-color: var(--cat);
+            border-top-color: var(--cat);
+        }
+
+        .cat-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .cat-icon { font-size: 1.15rem; line-height: 1; }
+
+        .cat-info { flex: 1; min-width: 0; }
+
+        .cat-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cat-sublabel { font-size: 0.69rem; color: var(--muted); }
+
+        .cat-count-badge {
+            flex-shrink: 0;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--cat);
+            background: var(--cat-a);
+            border: 1px solid var(--cat);
+            border-radius: 99px;
+            padding: 3px 11px;
+            transition: background 0.3s;
+        }
+
+        .cat-bar-track { height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; }
+
+        .cat-bar-fill {
+            height: 100%;
+            background: var(--cat);
+            border-radius: 99px;
+            transition: width 0.4s ease;
+            width: 0%;
+            opacity: 0.75;
+        }
+
+        .cat-card.actif .cat-bar-fill { opacity: 1; }
+
+        /* ── Filters ── */
+        .filtres {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .filtre-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 99px;
+            padding: 7px 18px;
+            font-size: 0.79rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            user-select: none;
+        }
+
+        .filtre-btn:hover { border-color: var(--border-hover); color: var(--text); }
+
+        .filtre-btn.actif {
+            background: rgba(59,130,246,0.15);
+            border-color: var(--c-gen);
+            color: #93c5fd;
+            font-weight: 600;
+        }
+
+        .reset-btn {
+            margin-left: auto;
+            background: transparent;
+            border: 1px solid rgba(239,68,68,0.35);
+            color: #f87171;
+            border-radius: 99px;
+            padding: 7px 16px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .reset-btn:hover { background: rgba(239,68,68,0.12); }
+
+        /* ── Section headers ── */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0 7px 12px;
+            margin: 22px 0 8px;
+            border-left: 3px solid var(--cat);
+        }
+
+        .section-header:first-child { margin-top: 0; }
+
+        .section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--cat);
+        }
+
+        .section-count { font-size: 0.72rem; color: var(--muted); }
+
+        /* ── Course list ── */
+        #cours-liste { display: flex; flex-direction: column; gap: 5px; }
+
+        .empty-msg {
+            text-align: center;
+            color: var(--subtle);
+            padding: 56px;
+            font-style: italic;
+            font-size: 0.88rem;
+        }
+
+        /* ── Course card ── */
+        .cours-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--cat);
+            border-radius: 9px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: background 0.15s, border-color 0.15s, border-left-color 0.2s;
+        }
+
+        /* Status-based left border */
+        .cours-card[data-statut="complete"] { border-left-color: var(--c-done); }
+        .cours-card[data-statut="en_cours"] { border-left-color: var(--c-curr); }
+
+        /* Disabled states */
+        .cours-card[data-statut="verrouille"],
+        .cours-card[data-statut="bloque"] { opacity: 0.45; }
+
+        /* Hover — only for interactive cards */
+        .cours-card:not([data-statut="verrouille"]):not([data-statut="bloque"]) {
+            cursor: pointer;
+        }
+
+        .cours-card:not([data-statut="verrouille"]):not([data-statut="bloque"]):hover {
+            background: var(--card-hover);
+            border-color: var(--border-hover);
+        }
+
+        /* Keep status color on hover */
+        .cours-card[data-statut="complete"]:hover { border-left-color: var(--c-done); }
+        .cours-card[data-statut="en_cours"]:hover  { border-left-color: var(--c-curr); }
+
+        .card-content { flex: 1; min-width: 0; }
+
+        .card-top {
+            display: flex;
+            align-items: baseline;
+            gap: 9px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .cours-id {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--cat);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .cours-name {
+            font-size: 0.84rem;
+            color: var(--text);
+            line-height: 1.35;
+        }
+
+        .card-bottom {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.71rem;
+            color: var(--muted);
+        }
+
+        .credits-text {
+            background: var(--border);
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-size: 0.69rem;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .card-prereqs { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+
+        .no-prereq { color: var(--subtle); font-style: italic; }
+
+        .prereq-badge {
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 0.67rem;
+            font-weight: 600;
+        }
+
+        .prereq-badge.done    { background: rgba(34,197,94,0.13);  color: #4ade80; }
+        .prereq-badge.missing { background: rgba(239,68,68,0.13);  color: #f87171; }
+
+        .card-note {
+            width: 100%;
+            margin-top: 3px;
+            font-size: 0.69rem;
+            color: #a78bfa;
+            font-style: italic;
+        }
+
+        .card-locked-msg {
+            width: 100%;
+            margin-top: 3px;
+            font-size: 0.69rem;
+            color: #f87171;
+        }
+
+        /* ── Status pill ── */
+        .statut-pill {
+            flex-shrink: 0;
+            padding: 5px 14px;
+            border-radius: 99px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .cours-card[data-statut="complete"]   .statut-pill {
+            background: rgba(34,197,94,0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34,197,94,0.3);
+        }
+        .cours-card[data-statut="en_cours"]   .statut-pill {
+            background: rgba(234,179,8,0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(234,179,8,0.3);
+        }
+        .cours-card[data-statut="restant"]    .statut-pill {
+            background: rgba(90,112,144,0.15);
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+        .cours-card[data-statut="verrouille"] .statut-pill,
+        .cours-card[data-statut="bloque"]     .statut-pill {
+            background: rgba(45,63,86,0.3);
+            color: var(--subtle);
+            border: 1px solid var(--border);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 620px) {
+            .cat-grid { grid-template-columns: 1fr; }
+            .stat-value { font-size: 1.75rem; }
+            .card-top { flex-direction: column; gap: 1px; }
+            .statut-pill { padding: 4px 10px; font-size: 0.69rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <h1>Suivi académique — Génie Logiciel</h1>
+        <p>École de Technologie Supérieure (ETS) &nbsp;·&nbsp; Cliquez sur un cours pour changer son statut</p>
+    </header>
+
+    <div class="main-stats">
+        <div class="stat-card s-done">
+            <div class="stat-value" id="nb-complete">0</div>
+            <div class="stat-label">Cours complétés</div>
+        </div>
+        <div class="stat-card s-curr">
+            <div class="stat-value" id="nb-en-cours">0</div>
+            <div class="stat-label">En cours</div>
+        </div>
+        <div class="stat-card s-restant">
+            <div class="stat-value" id="nb-restant">0</div>
+            <div class="stat-label">Cr. requis restants</div>
+        </div>
+    </div>
+
+    <div class="progress-wrap">
+        <div class="progress-labels">
+            <span class="label-left">
+                <strong id="credits-complete">0</strong> / <strong id="credits-requis">116</strong> crédits requis pour graduation
+            </span>
+            <span class="pct" id="progress-pct">0%</span>
+        </div>
+        <div class="prog-track">
+            <div class="prog-fill" id="progress-bar"></div>
+        </div>
+    </div>
+
+    <div class="cat-grid">
+        <div class="cat-card" data-cat="obligatoire_general" data-filtre="obligatoire_general" onclick="setFiltre('obligatoire_general')">
+            <div class="cat-header">
+                <span class="cat-icon">📐</span>
+                <div class="cat-info">
+                    <span class="cat-label">Obligatoires généraux</span>
+                    <span class="cat-sublabel">Tous requis</span>
+                </div>
+                <span class="cat-count-badge" id="cat-count-obligatoire_general">0/16</span>
+            </div>
+            <div class="cat-bar-track"><div class="cat-bar-fill" id="cat-bar-obligatoire_general"></div></div>
+        </div>
+
+        <div class="cat-card" data-cat="obligatoire_programme" data-filtre="obligatoire_programme" onclick="setFiltre('obligatoire_programme')">
+            <div class="cat-header">
+                <span class="cat-icon">💻</span>
+                <div class="cat-info">
+                    <span class="cat-label">Obligatoires programme</span>
+                    <span class="cat-sublabel">Tous requis</span>
+                </div>
+                <span class="cat-count-badge" id="cat-count-obligatoire_programme">0/12</span>
+            </div>
+            <div class="cat-bar-track"><div class="cat-bar-fill" id="cat-bar-obligatoire_programme"></div></div>
+        </div>
+
+        <div class="cat-card" data-cat="complementaire" data-filtre="complementaire" onclick="setFiltre('complementaire')">
+            <div class="cat-header">
+                <span class="cat-icon">🎯</span>
+                <div class="cat-info">
+                    <span class="cat-label">Complémentaires</span>
+                    <span class="cat-sublabel">1 à choisir parmi 9</span>
+                </div>
+                <span class="cat-count-badge" id="cat-count-complementaire">0/1</span>
+            </div>
+            <div class="cat-bar-track"><div class="cat-bar-fill" id="cat-bar-complementaire"></div></div>
+        </div>
+
+        <div class="cat-card" data-cat="optionnel" data-filtre="optionnel" onclick="setFiltre('optionnel')">
+            <div class="cat-header">
+                <span class="cat-icon">⚡</span>
+                <div class="cat-info">
+                    <span class="cat-label">Optionnels</span>
+                    <span class="cat-sublabel">7 à choisir parmi 31</span>
+                </div>
+                <span class="cat-count-badge" id="cat-count-optionnel">0/7</span>
+            </div>
+            <div class="cat-bar-track"><div class="cat-bar-fill" id="cat-bar-optionnel"></div></div>
+        </div>
+    </div>
+
+    <div class="filtres">
+        <button class="filtre-btn actif" data-filtre="tous"     onclick="setFiltre('tous')">Tous les cours</button>
+        <button class="filtre-btn"       data-filtre="en_cours" onclick="setFiltre('en_cours')">En cours</button>
+        <button class="filtre-btn"       data-filtre="complete" onclick="setFiltre('complete')">Complétés</button>
+        <button class="filtre-btn"       data-filtre="restant"  onclick="setFiltre('restant')">Restants</button>
+        <button class="reset-btn"                               onclick="resetTout()">↺ Réinitialiser</button>
+    </div>
+
+    <div id="cours-liste"></div>
+
+</div>
+<script src="Cours.js"></script>
+</body>
+</html>
